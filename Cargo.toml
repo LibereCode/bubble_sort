@@ -1,0 +1,11 @@
+[package]
+name = "bubble_sort"  # TODO: CHANGE ME
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+# becomes A LOT faster (in debug mode)
+[profile.dev]
+opt-level = 1
+overflow-checks = false
