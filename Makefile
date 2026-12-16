@@ -14,7 +14,7 @@ TARGET		?= $(BUILD)/$(APP)
 all: run
 
 $(TARGET): $(SRC)
-	@mkdir $(@D)
+	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -o $@ $<
 
 run: $(TARGET)

@@ -1,3 +1,5 @@
+/// speed: (bun) ~1850 ms | (node) ~4380 ms
+
 function bubble_sort(data) {
     const len = data.length;
     var dirty = false;

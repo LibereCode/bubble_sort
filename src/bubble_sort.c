@@ -1,3 +1,5 @@
+/// speed: ~250 ms
+
 #include <bits/time.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -46,6 +48,9 @@ int main(void) {
   double ms = (t_end.tv_sec - t_start.tv_sec) * 1000.0 +
               (t_end.tv_nsec - t_start.tv_nsec) / 1e6;
 
+  // for (int i = 0; i < DATA_LEN; i++)
+  //   printf("%d ", data[i]);
+  // printf("\n");
   printf("Sorted %d items in %.2f ms\n", DATA_LEN, ms);
   return 0;
 }

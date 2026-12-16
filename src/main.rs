@@ -1,3 +1,5 @@
+//! speed: (--release) ~230 ms | (cargo flags) ~755 ms | (debug) ~16500 ms
+
 use std::time::Instant;
 
 /// Loop over the buffer, comparing adjecant items, moving if unordered.

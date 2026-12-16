@@ -25,6 +25,10 @@ in
       bun.enable = true;
       nodejs.enable = true;
     };
+    python = {
+      enable = true;
+      uv.enable = true;
+    };
     rust = {
       enable = true;
       # channel = "nightly";
@@ -38,6 +42,7 @@ in
         # "miri"
       ];
     };
+    lua.enable = true;
   };
 
   files = {

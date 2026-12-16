@@ -1,3 +1,5 @@
+/// speed: (bun) ~1880 ms | (node) ~4350 ms
+
 function ts_bubble_sort(data: number[]) {
     const len = data.length;
     var dirty = false;
