@@ -1,46 +1,53 @@
-//! speed: (--release) ~230 ms | (cargo flags) ~755 ms | (debug) ~16500 ms
+//! speed: (--release) ~195 ms | (cargo flags): ~205 ms  | (debug) ~3230 ms
+//! See: ../Cargo.toml
 
 use std::time::Instant;
 
-/// Loop over the buffer, comparing adjecant items, moving if unordered.
-/// Loop until does one complete "clean" loop.
+const DATA_LEN: i32 = 0x8_000; // i32::from(i16::MAX)
+
+/// Will sort the list `data` with the shitty ass algorithm *bubble-sort*.
+///
+/// During each iteration, swap with next item if that item is smaller.
+/// Will first iterate over all items,
+/// then it will only iterate until the last known unsorted.
+///
+/// Either way: 🫧 sort
+#[allow(clippy::manual_swap)] // much faster
 fn bubble_sort(data: &mut [i32]) {
     let len = data.len();
-    let mut dirty = false;
-    loop {
-        for i in 0..(len - 1) {
+    let mut n = len;
+    let mut new_n: usize;
+    while n > 1 {
+        new_n = 1;
+        for i in 0..(n - 1) {
             if data[i] > data[i + 1] {
-                data.swap(i, i + 1); // <- WARN really slow, but fixed with `--release` flag
+                // data.swap(i, i + 1); // <- WARN really slow, but fixed with `--release` flag,
+                //                         If i did this instead, time (debug): ~14430ms == ~14s
+                let tmp = data[i];
+                data[i] = data[i + 1];
+                data[i + 1] = tmp;
 
-                // let tmp = data[i];      // complains about "manual swap"
-                // data[i] = data[i + 1];
-                // data[i + 1] = tmp;
-
-                dirty = true;
+                new_n = i + 1;
             }
         }
-        if !dirty {
-            break;
-        }
-        dirty = false;
+        n = new_n;
+        print!(
+            "\x1b[2K󰒓 byte[0,len/2,len-1] == {},{},{}\n\x1b[A\r",
+            data[0],
+            data[len / 2],
+            data[len - 1],
+        );
     }
+    println!();
 }
 
-const DATA_LEN: i32 = 32_768; // i32::from(i16::MAX)
-
 fn main() {
-    // let mut argv = args();
-    // let _ = argv.next();
-    // let data_len = argv.next().expect("Type data length as arg 1");
-    // let n: i32 = data_len.parse().expect("Write a valid i32.");
-
-    let n: i32 = DATA_LEN;
     // worst case for bubble sort (reversed order)
-    let mut data: Vec<i32> = (0..n).rev().collect();
+    let mut data: Vec<i32> = (0..DATA_LEN).rev().collect();
 
     let start = Instant::now();
     bubble_sort(&mut data); // replace with your sorting function
     let elapsed = start.elapsed();
 
-    println!("Sorted {n} items in {elapsed:?}");
+    println!("Sorted {DATA_LEN} items in {elapsed:?}");
 }

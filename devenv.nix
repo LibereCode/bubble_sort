@@ -20,11 +20,13 @@ in
   # https://devenv.sh/languages/
   languages = {
     c.enable = true;
+    go.enable = true;
     javascript = {
       enable = true;
       bun.enable = true;
       nodejs.enable = true;
     };
+    lua.enable = true;
     python = {
       enable = true;
       uv.enable = true;
@@ -42,7 +44,7 @@ in
         # "miri"
       ];
     };
-    lua.enable = true;
+    zig.enable = true;
   };
 
   files = {

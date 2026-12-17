@@ -7,21 +7,30 @@ SRC			?= src/$(APP).c
 BUILD		?= build
 TARGET		?= $(BUILD)/$(APP)
 
-.PHONY: all run clean
+.PHONY: all run build clean slow
 
 # ========= c =========
 
-all: run
+all: build
 
 $(TARGET): $(SRC)
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -o $@ $<
 
+build: $(TARGET)
+
 run: $(TARGET)
 	./$<
 
+$(BUILD)/slow: $(SRC)
+	@mkdir -p $(@D)
+	$(CC) -O0 -o $@ $<
+
+slow: $(BUILD)/slow
+	./$<
+
 clean:
-	rm -f $(BUILD)
+	rm -rf $(BUILD)
 
 # ======== js/ts =======
 

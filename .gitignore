@@ -17,4 +17,8 @@ target
 # makefile
 build
 
+# python
 **/__pycache__
+
+# zig
+.zig-cache
