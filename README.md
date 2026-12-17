@@ -13,21 +13,21 @@ so stuff like build-system will not bloat the time.
 
 $ Data length == `i16::MAX` == 2^15 == 32768 $
 
-| lang                  | time (ms)   |
-| :-------------------- | :---------- |
-|  c                   | 670 ms      |
-|  c -O3 `*(data + i)` | 0.2 ms [^1] |
-|  c -O3 `data[i]`     | 254 ms      |
-|  rust (debug)        | 16500 ms    |
-|  rust cargo flags    | 755 ms      |
-|  rust --release      | 230 ms      |
-|  js  bun            | 1850 ms     |
-|  js  node           | 4380 ms     |
-|  ts  bun            | 1880 ms     |
-|  ts  node           | 4379 ms     |
-|  python uv           | 44131 ms    |
-|  python              | 44500 ms    |
-|  lua                 | 10930 ms    |
+| lang                    | time (ms)   |
+| :---------------------- | :---------- |
+| 🔧 c                   | 670 ms      |
+| 🔧 c -O3 `*(data + i)` | 0.2 ms [^1] |
+| 🔧 c -O3 `data[i]`     | 254 ms      |
+| 🦀 rust (debug)        | 16500 ms    |
+| 🦀 rust cargo flags    | 755 ms      |
+| 🦀 rust --release      | 230 ms      |
+| 🟨 js 🥯 bun          | 1850 ms     |
+| 🟨 js 🟢 node         | 4380 ms     |
+| 🔷 ts 🥯 bun          | 1880 ms     |
+| 🔷 ts 🟢 node         | 4379 ms     |
+| 🐍 python uv           | 44131 ms    |
+| 🐍 python              | 44500 ms    |
+| 🌚 lua                 | 10930 ms    |
 
 Why is the rust without `--release` flag so god damn slow?
 
