@@ -1,7 +1,9 @@
 --- speed: ~10930 ms
 
-local DATA_LEN = 32768 ---@type integer
+---Length of data list.
+local DATA_LEN = 32769 ---@type integer
 
+---Will sort the list `data` with the shitty ass algorithm *bubble-sort*.
 ---@param data integer[] numbers to be sorted
 local function bubble_sort(data)
     local dirty = false ---@type boolean

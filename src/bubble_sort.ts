@@ -1,5 +1,8 @@
 /// speed: (bun) ~1880 ms | (node) ~4350 ms
 
+const DATA_LENGTH: number = 32_768;
+
+/// Will sort the list `data` with the shitty ass algorithm *bubble-sort*.
 function ts_bubble_sort(data: number[]) {
     const len = data.length;
     var dirty = false;
@@ -17,11 +20,10 @@ function ts_bubble_sort(data: number[]) {
     }
 }
 
-const ts_n: number = 32_768;
-const ts_data: number[] = Array.from({ length: ts_n }, (_, i) => ts_n - 1 - i);
+const ts_data: number[] = Array.from({ length: DATA_LENGTH }, (_, i) => DATA_LENGTH - 1 - i);
 
 const ts_start = performance.now();
 ts_bubble_sort(ts_data); // replace with your sorting function
 const ts_elapsedMs = performance.now() - ts_start;
 
-console.log(`Sorted ${ts_n} items in ${ts_elapsedMs.toFixed(3)} ms`);
+console.log(`Sorted ${DATA_LENGTH} items in ${ts_elapsedMs.toFixed(3)} ms`);

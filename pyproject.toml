@@ -8,7 +8,7 @@ authors = [{ name = "LibereCode", email = "libere-code@posteo.org" }]
 dependencies = []
 
 [project.scripts]
-bubble-sort = "bubble_sort:main"
+bubble_sort = "bubble_sort:main"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]

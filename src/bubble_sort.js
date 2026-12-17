@@ -1,5 +1,6 @@
 /// speed: (bun) ~1850 ms | (node) ~4380 ms
 
+/// Will sort the list `data` with the shitty ass algorithm *bubble-sort*.
 function bubble_sort(data) {
     const len = data.length;
     var dirty = false;

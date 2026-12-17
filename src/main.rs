@@ -12,7 +12,7 @@ fn bubble_sort(data: &mut [i32]) {
             if data[i] > data[i + 1] {
                 data.swap(i, i + 1); // <- WARN really slow, but fixed with `--release` flag
 
-                // let tmp = data[i]; // complains about "manual swap"
+                // let tmp = data[i];      // complains about "manual swap"
                 // data[i] = data[i + 1];
                 // data[i + 1] = tmp;
 
